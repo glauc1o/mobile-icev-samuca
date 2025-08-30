@@ -1,0 +1,7 @@
+{
+    "report_number_from": "date",
+    "output_target": [
+        "zulip",
+        "google_drive"
+    ]
+}

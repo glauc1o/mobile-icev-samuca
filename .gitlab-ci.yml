@@ -1,0 +1,29 @@
+stages:
+  - sod
+  - eod
+
+daily_build:
+  stage: sod
+  image: node:18
+  environment:
+    TZ: America/Sao_Paulo
+  script:
+    - echo "Running SOD scheduled report automation..."
+    - npm install
+    - cp config.example.json config.json
+    - node src/index.js
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "schedule" && $SCHEDULE_TYPE == "sod"'
+
+eod_build:
+  stage: eod
+  image: node:18
+  environment:
+    TZ: America/Sao_Paulo
+  script:
+    - echo "Running EOD scheduled report automation..."
+    - npm install
+    - cp config.example.json config.json
+    - node src/index.js
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "schedule" && $SCHEDULE_TYPE == "eod"'
