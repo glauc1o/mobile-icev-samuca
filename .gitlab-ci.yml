@@ -2,10 +2,10 @@ stages:
   - sod
   - eod
 
-daily_build:
+sod_build:
   stage: sod
   image: node:18
-  environment:
+  variables:
     TZ: America/Sao_Paulo
   script:
     - echo "Running SOD scheduled report automation..."
@@ -18,7 +18,7 @@ daily_build:
 eod_build:
   stage: eod
   image: node:18
-  environment:
+  variables:
     TZ: America/Sao_Paulo
   script:
     - echo "Running EOD scheduled report automation..."
