@@ -10,8 +10,8 @@ sod_build:
   script:
     - echo "Running SOD scheduled report automation..."
     - npm install
-    - cp config.example.json config.json
-    - node src/index.js
+    - cp config.json.example config.json
+    - node src/index.js sod
   rules:
     - if: '$CI_PIPELINE_SOURCE == "schedule" && $SCHEDULE_TYPE == "sod"'
 
@@ -23,7 +23,7 @@ eod_build:
   script:
     - echo "Running EOD scheduled report automation..."
     - npm install
-    - cp config.example.json config.json
-    - node src/index.js
+    - cp config.json.example config.json
+    - node src/index.js eod
   rules:
     - if: '$CI_PIPELINE_SOURCE == "schedule" && $SCHEDULE_TYPE == "eod"'
